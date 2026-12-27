@@ -1,0 +1,18 @@
+includes:
+    - base.neon
+
+parameters:
+    noldors:
+        laravel:
+            useCases:
+                classes: [OperationFixture\Store]
+            validators:
+                namespaces: [OperationFixture\Validation]
+            operationServices:
+                namespaces: [OperationFixture\Internal]
+            operationResolvers:
+                namespaces: [OperationFixture\Api]
+                excludedClasses: [OperationFixture\Api\Technical]
+            inputDtoInterface: OperationFixture\Input
+            transportFree:
+                classes: [OperationFixture\Worker, OperationFixture\Store]

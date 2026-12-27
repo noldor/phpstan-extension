@@ -1,0 +1,51 @@
+services:
+    noldors.laravel.operationResolvers:
+        class: Noldors\PHPStan\Configuration\ClassScope
+        arguments:
+            classes: %noldors.laravel.operationResolvers.classes%
+            namespaces: %noldors.laravel.operationResolvers.namespaces%
+            excludedClasses: %noldors.laravel.operationResolvers.excludedClasses%
+            excludedNamespaces: %noldors.laravel.operationResolvers.excludedNamespaces%
+        autowired: false
+    noldors.laravel.operationServices:
+        class: Noldors\PHPStan\Configuration\ClassScope
+        arguments:
+            classes: %noldors.laravel.operationServices.classes%
+            namespaces: %noldors.laravel.operationServices.namespaces%
+            excludedClasses: %noldors.laravel.operationServices.excludedClasses%
+            excludedNamespaces: %noldors.laravel.operationServices.excludedNamespaces%
+        autowired: false
+    noldors.laravel.transportFree:
+        class: Noldors\PHPStan\Configuration\ClassScope
+        arguments:
+            classes: %noldors.laravel.transportFree.classes%
+            namespaces: %noldors.laravel.transportFree.namespaces%
+            excludedClasses: %noldors.laravel.transportFree.excludedClasses%
+            excludedNamespaces: %noldors.laravel.transportFree.excludedNamespaces%
+        autowired: false
+    -
+        class: Noldors\PHPStan\Rules\LighthouseOperationInputRule
+        arguments:
+            resolvers: @noldors.laravel.operationResolvers
+            useCases: @noldors.laravel.useCases
+            contract: %noldors.laravel.inputDtoInterface%
+        tags: [phpstan.rules.rule]
+    -
+        class: Noldors\PHPStan\Rules\LaravelInputDtoRule
+        arguments:
+            validators: @noldors.laravel.validators
+            contract: %noldors.laravel.inputDtoInterface%
+        tags: [phpstan.rules.rule]
+    -
+        class: Noldors\PHPStan\RestrictedUsage\LaravelHttpTransportExtension
+        arguments:
+            owners: @noldors.laravel.transportFree
+        tags: [phpstan.restrictedClassNameUsageExtension, phpstan.restrictedFunctionUsageExtension]
+    -
+        class: Noldors\PHPStan\RestrictedUsage\LighthouseResolverEffectsExtension
+        arguments:
+            resolvers: @noldors.laravel.operationResolvers
+            services: @noldors.laravel.operationServices
+            methods: %noldors.laravel.validationSideEffects.forbiddenMethods%
+            functions: %noldors.laravel.validationSideEffects.forbiddenFunctions%
+        tags: [phpstan.restrictedMethodUsageExtension, phpstan.restrictedFunctionUsageExtension]

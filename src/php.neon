@@ -55,6 +55,22 @@ parameters:
                 namespaces: []
                 excludedClasses: []
                 excludedNamespaces: []
+            operationResolvers:
+                classes: []
+                namespaces: []
+                excludedClasses: []
+                excludedNamespaces: []
+            operationServices:
+                classes: []
+                namespaces: []
+                excludedClasses: []
+                excludedNamespaces: []
+            transportFree:
+                classes: []
+                namespaces: []
+                excludedClasses: []
+                excludedNamespaces: []
+            inputDtoInterface: null
             lighthouseResolvers:
                 classes: []
                 namespaces: []
@@ -282,6 +298,10 @@ parametersSchema:
             enums: structure([classes: listOf(string()), namespaces: listOf(string()), excludedClasses: listOf(string()), excludedNamespaces: listOf(string())]),
             enumDirectories: listOf(string()),
             lighthouseValidators: structure([classes: listOf(string()), namespaces: listOf(string()), excludedClasses: listOf(string()), excludedNamespaces: listOf(string())]),
+            operationResolvers: structure([classes: listOf(string()), namespaces: listOf(string()), excludedClasses: listOf(string()), excludedNamespaces: listOf(string())]),
+            operationServices: structure([classes: listOf(string()), namespaces: listOf(string()), excludedClasses: listOf(string()), excludedNamespaces: listOf(string())]),
+            transportFree: structure([classes: listOf(string()), namespaces: listOf(string()), excludedClasses: listOf(string()), excludedNamespaces: listOf(string())]),
+            inputDtoInterface: schema(string(), min(1), nullable())
             lighthouseResolvers: structure([classes: listOf(string()), namespaces: listOf(string()), excludedClasses: listOf(string()), excludedNamespaces: listOf(string())]),
             lighthouseSubscriptions: structure([classes: listOf(string()), namespaces: listOf(string()), excludedClasses: listOf(string()), excludedNamespaces: listOf(string())]),
             retainedResolvers: structure([
