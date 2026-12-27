@@ -67,6 +67,7 @@ the selectors for the project's installed APIs as described in the rule docs.
 | Queue routing declaration, producer and collector rules | [Internal queue routing and native attributes](rules/laravel-queue-routing.md) |
 | `LaravelEnumRule` | [Application enums](rules/laravel-enums.md) |
 | `LighthouseClassContractRule` | [Lighthouse PHP class contracts](rules/lighthouse-class-contracts.md) |
+| Operation delegation, structured inputs, resolver effects, DTO and HTTP boundaries | [Operation boundaries](rules/operation-boundaries.md) |
 | `LighthouseEnumDescriptionRule` | [GraphQL enum descriptions](rules/lighthouse-enum-descriptions.md) |
 | Retained resolver collectors and dependency rule | [Retained resolver dependency graphs](rules/retained-resolver-dependencies.md) |
 | Dependency access extensions, actor and callable adapters | [DI and use-case boundaries](rules/laravel-dependency-access.md) |

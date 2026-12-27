@@ -1,6 +1,7 @@
 includes:
     - php.neon
     - laravel-application.neon
+    - laravel-operations.neon
     - laravel-standards.neon
     - laravel-foreign-keys.neon
     - laravel-queue-routing.neon
